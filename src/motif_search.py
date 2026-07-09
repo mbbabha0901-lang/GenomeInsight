@@ -1,15 +1,12 @@
 from Bio import SeqIO
 
-file_path = "../data/sample.fasta"
+def motif_search():
 
-motif = "ATG"
-
-for record in SeqIO.parse(file_path, "fasta"):
+    record = next(SeqIO.parse("../data/sample.fasta", "fasta"))
 
     sequence = str(record.seq).upper()
 
-    print("=" * 50)
-    print("Sequence ID :", record.id)
+    motif = input("Enter motif to search (e.g., ATG): ").upper()
 
     positions = []
 
@@ -21,12 +18,22 @@ for record in SeqIO.parse(file_path, "fasta"):
         if pos == -1:
             break
 
-        positions.append(pos + 1)
-
+        positions.append(pos + 1)  # 1-based position
         start = pos + 1
 
+    print("=" * 50)
+    print("Motif Search Results")
+    print("=" * 50)
+
     if positions:
-        print("Motif:", motif)
-        print("Found at positions:", positions)
+        print(f"Motif '{motif}' found at positions:")
+        print(positions)
+        print(f"Total occurrences: {len(positions)}")
     else:
-        print("Motif not found")
+        print(f"Motif '{motif}' not found.")
+
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    motif_search()

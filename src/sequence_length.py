@@ -1,18 +1,15 @@
 from Bio import SeqIO
 
-file_path = "../data/sample.fasta"
+def sequence_length():
 
-for record in SeqIO.parse(file_path, "fasta"):
+    record = next(SeqIO.parse("../data/sample.fasta", "fasta"))
+
     length = len(record.seq)
 
-    print("Sequence ID:", record.id)
-    print("Sequence Length:", length, "bp")
+    print("=" * 50)
+    print("Sequence Length :", length, "bp")
+    print("=" * 50)
 
-    if length < 1000:
-        print("Short sequence")
-    elif length < 5000:
-        print("Medium sequence")
-    else:
-        print("Long sequence")
 
-    print("-" * 50)
+if __name__ == "__main__":
+    sequence_length()

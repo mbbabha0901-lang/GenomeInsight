@@ -1,12 +1,22 @@
 from Bio import SeqIO
 
-file_path = "../data/sample.fasta"
 
-for record in SeqIO.parse(file_path, "fasta"):
+def gc_content():
+    record = next(SeqIO.parse("../data/sample.fasta", "fasta"))
+
     sequence = str(record.seq).upper()
 
-    gc = sequence.count("G") + sequence.count("C")
-    gc_percent = (gc / len(sequence)) * 100
+    g = sequence.count("G")
+    c = sequence.count("C")
 
-    print("Sequence ID:", record.id)
-    print(f"GC Content: {gc_percent:.2f}%")
+    gc = ((g + c) / len(sequence)) * 100
+
+    print("=" * 50)
+    print("GC Content")
+    print("=" * 50)
+    print(f"GC Content : {gc:.2f}%")
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    gc_content()

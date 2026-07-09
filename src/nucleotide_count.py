@@ -1,18 +1,25 @@
 from Bio import SeqIO
 
-file_path = "../data/sample.fasta"
+def nucleotide_count():
 
-for record in SeqIO.parse(file_path, "fasta"):
+    record = next(SeqIO.parse("../data/sample.fasta", "fasta"))
 
     sequence = str(record.seq).upper()
 
-    A = sequence.count("A")
-    T = sequence.count("T")
-    G = sequence.count("G")
-    C = sequence.count("C")
+    a = sequence.count("A")
+    t = sequence.count("T")
+    g = sequence.count("G")
+    c = sequence.count("C")
 
-    print("Sequence ID:", record.id)
-    print("A =", A)
-    print("T =", T)
-    print("G =", G)
-    print("C =", C)
+    print("=" * 50)
+    print("Nucleotide Counts")
+    print("=" * 50)
+    print("A :", a)
+    print("T :", t)
+    print("G :", g)
+    print("C :", c)
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    nucleotide_count()

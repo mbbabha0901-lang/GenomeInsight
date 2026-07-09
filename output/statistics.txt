@@ -1,0 +1,11 @@
+GenomeInsight Statistics Dashboard
+========================================
+Sequence ID: NM_007294.4
+Description: NM_007294.4 Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 1, mRNA
+Sequence Length: 7088 bp
+A Count: 2368
+T Count: 1759
+G Count: 1585
+C Count: 1376
+GC Content: 41.77%
+AT Content: 58.23%

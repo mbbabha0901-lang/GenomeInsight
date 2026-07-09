@@ -1,0 +1,1 @@
+This folder stores generated output files such as charts and analysis results.

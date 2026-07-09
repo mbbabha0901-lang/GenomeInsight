@@ -1,20 +1,23 @@
 from Bio import SeqIO
+from Bio.Seq import Seq
 
-file_path = "../data/sample.fasta"
+def translate_dna():
 
-for record in SeqIO.parse(file_path, "fasta"):
+    record = next(SeqIO.parse("../data/sample.fasta", "fasta"))
 
     sequence = record.seq
 
-    # Trim sequence to a multiple of 3
-    trim_length = len(sequence) - (len(sequence) % 3)
-    coding_sequence = sequence[:trim_length]
+    # Trim sequence so its length is a multiple of 3
+    trimmed_sequence = sequence[:len(sequence) - len(sequence) % 3]
 
-    protein = coding_sequence.translate()
+    protein = trimmed_sequence.translate()
 
     print("=" * 50)
-    print("Sequence ID :", record.id)
-    print("Original DNA Length :", len(sequence))
-    print("Translated DNA Length :", len(coding_sequence))
-    print("\nProtein Sequence:\n")
-    print(protein)
+    print("Protein Translation (First 100 Amino Acids)")
+    print("=" * 50)
+    print(protein[:100])
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    translate_dna()

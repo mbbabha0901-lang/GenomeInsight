@@ -1,14 +1,11 @@
+from utils import load_sequence
 
-from Bio import SeqIO
+def read_fasta():
 
-# Path to the FASTA file
-file_path = "../data/sample.fasta"
+    record = load_sequence()
 
-# Read the FASTA file
-for record in SeqIO.parse(file_path, "fasta"):
-    print("Sequence ID :", record.id)
-    print("Description :", record.description)
-    print("Sequence Length :", len(record.seq))
-    print("First 100 bases :")
-    print(record.seq[:100])
-    print("-" * 50)
+    print(record.id)
+    print(record.description)
+
+if __name__ == "__main__":
+    read_fasta()
