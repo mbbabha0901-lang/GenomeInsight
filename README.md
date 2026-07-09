@@ -123,6 +123,19 @@ The toolkit generates:
 - Exported analysis reports
 
 ---
+## 📸 Screenshots
+
+### GC vs AT Content
+
+![GC vs AT Chart](output/gc_at_chart.png)
+
+### Nucleotide Composition (Bar Chart)
+
+![Nucleotide Composition](output/nucleotide_composition.png)
+
+### Nucleotide Composition (Pie Chart)
+
+![Nucleotide Pie Chart](output/nucleotide_piechart.png)
 
 ## 🔮 Future Enhancements
 
