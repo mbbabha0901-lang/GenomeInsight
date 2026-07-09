@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+# Output files (keep this commented if you want example outputs in GitHub)
+# output/
+
+# Operating System
+.DS_Store
+Thumbs.db
